@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Team Task Tracker</title>
+  <style>
+    body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+    h1 { text-align: center; }
+    .container { max-width: 800px; margin: auto; }
+    .task-input { display: flex; gap: 10px; margin-bottom: 20px; }
+    input, select, button { padding: 10px; }
+    button { cursor: pointer; }
+    .task { background: white; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .done { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Quản lý công việc team</h1>
+
+    <div class="task-input">
+      <input type="text" id="taskName" placeholder="Tên công việc">
+      <input type="text" id="assignee" placeholder="Người phụ trách">
+      <select id="status">
+        <option value="Todo">Todo</option>
+        <option value="Doing">Doing</option>
+        <option value="Done">Done</option>
+      </select>
+      <button onclick="addTask()">Thêm</button>
+    </div>
+
+    <div id="taskList"></div>
+  </div>
+
+  <script>
+    let tasks = [];
+
+    function addTask() {
+      const name = document.getElementById('taskName').value;
+      const assignee = document.getElementById('assignee').value;
+      const status = document.getElementById('status').value;
+
+      if (!name) return alert('Nhập tên công việc');
+
+      tasks.push({ name, assignee, status });
+      renderTasks();
+
+      document.getElementById('taskName').value = '';
+      document.getElementById('assignee').value = '';
+    }
+
+    function toggleDone(index) {
+      tasks[index].status = tasks[index].status === 'Done' ? 'Todo' : 'Done';
+      renderTasks();
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+
+      tasks.forEach((task, index) => {
+        const div = document.createElement('div');
+        div.className = 'task';
+
+        div.innerHTML = `
+          <div class="${task.status === 'Done' ? 'done' : ''}">
+            <strong>${task.name}</strong><br>
+            ${task.assignee} | ${task.status}
+          </div>
+          <div>
+            <button onclick="toggleDone(${index})">✔</button>
+            <button onclick="deleteTask(${index})">🗑</button>
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+    }
+  </script>
+</body>
+</html>
